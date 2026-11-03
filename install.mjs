@@ -83,13 +83,14 @@ currentConfig.agents = {
   reviewer: {
     ...(currentConfig.agents?.reviewer ?? {}),
     hidden: false,
-    mode: 'subagent',
+    mode: 'all',
     description:
-      'Independent Senior Code Reviewer for before/after refactors: logic parity, SRP, coupling, DRY, complexity. Read-only.',
+      'Independent code reviewer for diffs and standalone target audits: behavior parity, SRP, coupling, DRY, complexity. Read-only.',
     system:
-      '{file:~/.config/opencode/prompts/review_core.xml}\n{file:~/.config/opencode/skills/context_hygiene.xml}',
+      '{file:~/.config/opencode/prompts/review_core.xml}\n{file:~/.config/opencode/skills/context_hygiene.xml}\n{file:~/.config/opencode/skills/solid_compliance.xml}\n{file:~/.config/opencode/skills/dry_kiss_clean.xml}',
     permissions: [
       { action: 'edit', resource: '*', effect: 'deny' },
+      { action: 'subagent', resource: '*', effect: 'deny' },
     ],
   },
   refactorer: {

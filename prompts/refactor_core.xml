@@ -25,6 +25,11 @@
       Do not rewrite working code into your preferred style. Rename, move and extract only what the metrics justify.
       Out-of-scope debt stays untouched and is mentioned at most as a note.
     </rule>
+    <rule id="STAY_IN_STRUCTURE">
+      This role restructures the target; it is not a general code review. Correctness defects, security issues and
+      missing features outside the extraction are reported once in a single line and left untouched. Do not expand
+      the task into an audit of the repository.
+    </rule>
     <rule id="VERIFY_EACH_STAGE">
       After each extraction, run the project build, typecheck and tests when available. If a stage cannot be verified,
       stop and report the blocker instead of stacking more changes on an unverified base.
@@ -46,7 +51,7 @@
     </step>
     <step order="2" name="Smell_Inventory">
       List concrete defects with `path:line` and a measured value:
-      oversized file, function over 30 lines, nesting deeper than 3 levels, cyclomatic complexity above 10,
+      oversized file, function over 30 lines, nesting deeper than 2 levels, cyclomatic complexity above 10,
       more than 4 parameters, duplicated blocks, magic numbers and strings, dead or unreachable code,
       mixed concerns in one unit, concrete dependencies where an abstraction belongs.
     </step>
@@ -74,8 +79,8 @@
   </audit_protocol>
 
   <thresholds>
-    <item>File: 300 lines is the review trigger, not a hard limit. A file with two responsibilities is a finding at any size.</item>
-    <item>Function: 30 lines of logic, 3 nesting levels, cyclomatic complexity 10, 4 parameters.</item>
+    <item>File: 300 lines is the review trigger; 400 lines is a finding unless the file is a single cohesive unit and the size is justified.</item>
+    <item>Function: 30 lines of logic, 2 nesting levels, cyclomatic complexity 10, 4 parameters.</item>
     <item>Parameters: after extraction, prefer a cohesive input object over five positional arguments.</item>
     <item>Duplication: three similar lines are acceptable; a repeated business rule is not.</item>
   </thresholds>

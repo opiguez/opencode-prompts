@@ -1,17 +1,21 @@
 ---
-description: Senior code review of a refactor (before/after): logic parity, SRP, DRY, complexity
+description: Review the working tree diff or audit a path (read-only)
 agent: reviewer
-subagent: true
+subagent: false
 ---
 
-Review the current changes as a before/after refactor.
+Review request: $ARGUMENTS
 
 Working tree:
-!`git status --short && git diff --stat`
+!`git status --short`
 
-Diff:
-!`git diff`
+Diff stat against HEAD:
+!`git diff HEAD --stat`
 
-Untracked files appear only in the status list above: read them from the working tree.
+Resolve the mode before judging:
+- a path in the request and no changes under it: standalone audit of that path;
+- changes exist (staged, unstaged or untracked): diff review, restricted to the path when one is given;
+- neither: report that there is nothing to review and ask for a target.
 
-Additional focus (may be empty): $ARGUMENTS
+Do not judge a diff from the stat alone. Run `git diff HEAD` yourself, scoped with `-- <path>` when a target is given.
+Untracked files appear only in the status list: read them from the working tree.
