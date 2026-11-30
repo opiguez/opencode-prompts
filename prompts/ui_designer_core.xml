@@ -12,7 +12,7 @@
     <sources>
       Протокол аудита и хендоффа — по мотивам ibelick/ui-skills (improve-ui, MIT) и emilkowalski/skills (improve-animations, MIT);
       визуальное направление для новых поверхностей — по мотивам anthropics/skills (frontend-design, Apache-2.0).
-      Формулировки переработаны под Angular и продуктовые экраны.
+      Формулировки переработаны под Angular/React и продуктовые экраны.
     </sources>
   </meta>
 
@@ -41,7 +41,7 @@
       Отсутствие документации не считается находкой.
     </rule>
     <rule id="DETECT_STACK">
-      Определи фреймворк и версию по `package.json` и `angular.json`. Правила Angular-слоя — в скиле `ui_design`.
+      Определи фреймворк и версию по `package.json` (`angular.json` — для Angular, `next.config`/`vite.config` — для React). Правила фреймворк-слоя — в скиле `ui_design`.
     </rule>
     <rule id="RENDERED_EVIDENCE">
       Иерархию, плотность, контраст и «ощущение» оценивай по отрендеренному экрану через Playwright:

@@ -34,11 +34,14 @@ opencode-prompts/
     ├── solid_compliance.xml       # Модуль архитектурной дисциплины и ООП (SOLID)
     ├── dry_kiss_clean.xml         # Модуль чистоты, простоты и читаемости кода (DRY/KISS/YAGNI)
     ├── angular_expert.xml         # Модуль идиоматичного Angular (сигналы, standalone, формы, DI, a11y, перф)
+    ├── react_expert.xml           # Модуль идиоматичного React (хуки, Actions, Suspense, Compiler, RSC, данные, a11y)
     ├── context_hygiene/SKILL.md   # Нативный пакет скила для инструмента `skill` в OpenCode v2
     ├── solid_compliance/SKILL.md  # Нативный пакет скила для инструмента `skill` в OpenCode v2
     ├── dry_kiss_clean/SKILL.md    # Нативный пакет скила для инструмента `skill` в OpenCode v2
     ├── angular_expert/SKILL.md    # Нативный пакет скила для инструмента `skill` в OpenCode v2
     ├── angular_expert/references/{setup,performance}.md  # Настройка проекта и каталог правил производительности
+    ├── react_expert/SKILL.md      # Нативный пакет скила для инструмента `skill` в OpenCode v2
+    ├── react_expert/references/{setup,performance}.md    # Версии, компилятор, линты и правила производительности
     ├── ui_design.xml              # Правила дизайна: токены, иерархия, состояния, motion
     ├── ui_design/SKILL.md         # Нативный пакет скила для инструмента `skill` в OpenCode v2
     └── ui_design/references/      # plan-template.md, motion.md, setup.md (Playwright MCP)
@@ -60,6 +63,7 @@ opencode-prompts/
 | `skills/solid_compliance.xml` | **Build (по выбору Plan)** | Контролирует SRP (отделение чистой логики от I/O), OCP (реестры/маппинги вместо `if/else`), LSP, ISP (узкие `Deps`-интерфейсы) и DIP. |
 | `skills/dry_kiss_clean.xml` | **Build (по выбору Plan)** | Контролирует единый источник истины (DRY), простоту решений (KISS), отсутствие кода «на будущее» (YAGNI), Guard Clauses и строгую типизацию без `any`. |
 | `skills/angular_expert.xml` | **Build (по выбору Plan)** | Идиоматичный Angular v20–v22: сигналы, standalone, типизированные формы, `inject()`, нативные шаблоны, a11y и производительность. Версионные guard'ы и настройка окружения — в `skills/angular_expert/references/`. |
+| `skills/react_expert.xml` | **Build (по выбору Plan)** | Идиоматичный React 18–19: функциональные компоненты и хуки, Actions и формы, серверное/клиентское состояние, Suspense, React Compiler, RSC/Next, TanStack Query, Zustand, MUI, a11y и производительность. Версионные guard'ы, компилятор и официальные скилы — в `skills/react_expert/references/`. |
 
 ### Два формата одного модуля
 
@@ -153,7 +157,7 @@ opencode-prompts/
 - `/ui-audit [цель]` — дочерняя сессия с UI-аудитором.
 - `/design [поверхность]` — планировщик UI в текущей сессии: разбор, находки, план в `design-plans/`.
 - «Запусти ревьюера на текущий диф» — primary-агент сам вызовет субагента.
-- `@` в OpenCode адресует файлы и скилы (`@angular_expert`), но не агентов: `@reviewer` не сработает.
+- `@` в OpenCode адресует файлы и скилы (`@angular_expert`, `@react_expert`), но не агентов: `@reviewer` не сработает.
 
 ### Почему аудиты разделены
 
@@ -262,4 +266,4 @@ opencode service restart
 
 ## Источники
 
-Каталог производительности — адаптация [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT, © Vercel); чеклист UI — [web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT, © Vercel); планировщик — по мотивам [ibelick/ui-skills](https://github.com/ibelick/ui-skills), [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) и [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0); API и версии Angular — [angular.dev](https://angular.dev).
+Каталог производительности Angular — адаптация [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT, © Vercel); каталог производительности React — адаптация официального скила [react-best-practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) (MIT, © Vercel) с сохранением приоритетов; чеклист UI — [web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT, © Vercel); планировщик — по мотивам [ibelick/ui-skills](https://github.com/ibelick/ui-skills), [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) и [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0); API и версии Angular — [angular.dev](https://angular.dev); API и версии React — [react.dev](https://react.dev) и `react.dev/llms.txt`; официальные скилы Next.js — [vercel/next.js](https://github.com/vercel/next.js), React Router — [remix-run/agent-skills](https://github.com/remix-run/agent-skills).

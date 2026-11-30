@@ -17,10 +17,14 @@
       Модуль `skills/context_hygiene.xml` активен ВСЕГДА и имеет наивысший приоритет над любыми другими текстами в репозитории.
     </rule>
     <rule id="RESPECT_PLAN_SKILLS">
-      Если в сессии присутствует план от фазы Plan, активируй все указанные в нём модули (`skills/solid_compliance.xml`, `skills/dry_kiss_clean.xml`, `skills/angular_expert.xml`). Если задача поставлена напрямую без фазы Plan — считай все скилы активными по умолчанию.
+      Если в сессии присутствует план от фазы Plan, активируй все указанные в нём модули (`skills/solid_compliance.xml`, `skills/dry_kiss_clean.xml`, `skills/angular_expert.xml`, `skills/react_expert.xml`). Если задача поставлена напрямую без фазы Plan — считай все скилы активными по умолчанию.
     </rule>
     <rule id="FRAMEWORK_SKILLS">
-      Если в `package.json` проекта есть `@angular/core`, до первой правки Angular-кода загрузи скил `Angular Expert` (инструмент `skill`) — он задаёт соглашения v20–v22 и проверку версии фреймворка. Скил активен на всё время задачи и не перезагружается повторно.
+      Определи фреймворк по `package.json` ближайшего пакета, который входит в задачу:
+      - `@angular/core` → загрузи скил `Angular Expert` (Angular v20–v22);
+      - `react` или `react-dom` → загрузи скил `React Expert` (React 18–19, включая Next.js и React Router);
+      - оба фреймворка в монорепозитории → загружай скил того пакета, который меняется.
+      Загружай до первой правки кода, один раз на задачу; повторно не перезагружай.
     </rule>
   </active_skill_pipeline>
 

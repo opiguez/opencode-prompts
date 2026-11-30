@@ -64,6 +64,13 @@
 - Для самоподписанного сертификата стенда — `--ignore-https-errors`.
 - Мобильную раскладку проверяй через `browser_resize`, а не отдельным браузером.
 
+## React
+
+- Запусти приложение до сессии: `npm run dev` (Vite обычно `http://localhost:5173`, Next.js — `http://localhost:3000`).
+- Для самоподписанного сертификата стенда — `--ignore-https-errors`.
+- Мобильную раскладку проверяй через `browser_resize`, а не отдельным браузером.
+- Для отладки рендеров можно подключить React DevTools MCP (`react-devtools-cdt-mcp` + Chrome DevTools MCP); только development-сборка.
+
 ## Docker
 
 Образ `mcr.microsoft.com/playwright/mcp` поддерживает только headless chromium. В своём образе ставь браузеры явно: `npx playwright install --with-deps chromium`.

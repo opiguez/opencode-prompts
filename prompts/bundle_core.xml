@@ -40,7 +40,7 @@
   </checklist>
 
   <verification enforcement="STRICT">
-    <item>Prefer the project's own analyzer: `rollup-plugin-visualizer` or `source-map-explorer` for Vite and Rollup, `ng build --stats-json` with a stats viewer for Angular, `webpack --profile --json` with `webpack-bundle-analyzer` for Webpack, `--analyze` for esbuild.</item>
+    <item>Prefer the project's own analyzer: `rollup-plugin-visualizer` or `source-map-explorer` for Vite and Rollup, `@next/bundle-analyzer` for Next.js, `ng build --stats-json` with a stats viewer for Angular, `webpack --profile --json` with `webpack-bundle-analyzer` for Webpack, `--analyze` for esbuild.</item>
     <item>Report the measured numbers: initial JS after compression, largest chunks, duplicated package count, total assets.</item>
     <item>Reference budgets unless the project defines its own: initial JS under 170 KB compressed, a route chunk under 100 KB, no single dependency above 30 % of the initial chunk.</item>
     <item>If no analyzer is available, say so and downgrade size claims to `hypothesis` with the import chain that justifies them.</item>

@@ -11,7 +11,7 @@
     </language>
     <sources>
       Каталог построен на Web Interface Guidelines (vercel-labs/web-interface-guidelines, MIT);
-      формулировки адаптированы под Angular и нативный HTML.
+      формулировки адаптированы под Angular, React и нативный HTML.
     </sources>
   </meta>
 
@@ -29,9 +29,9 @@
     <area id="KEYBOARD" name="Клавиатура и фокус">
       <item>Каждый интерактивный элемент достижим `Tab` и активируется `Enter`/`Space`.</item>
       <item>Видимый `:focus-visible`; `outline: none` без замены запрещён.</item>
-      <item>Фокус-ловушка в модалке закрывается `Esc` и возвращает фокус инициатору; при наличии `@angular/cdk` используется `cdkTrapFocus`.</item>
+      <item>Фокус-ловушка в модалке закрывается `Esc` и возвращает фокус инициатору; Angular — `cdkTrapFocus`, React — `FocusTrap` из MUI или `react-aria`.</item>
       <item>Составной контрол использует `:focus-within`; sticky-элементы не перекрывают сфокусированное.</item>
-      <item>После смены маршрута фокус переходит к заголовку; асинхронные изменения объявляются через `aria-live="polite"` или `LiveAnnouncer`.</item>
+      <item>После смены маршрута фокус переходит к заголовку; асинхронные изменения объявляются через `aria-live="polite"` (Angular — `LiveAnnouncer`).</item>
       <item>`autofocus` — только для одного основного поля и только на десктопе.</item>
     </area>
 
@@ -61,7 +61,7 @@
     </area>
 
     <area id="IMAGES" name="Изображения и медиа">
-      <item>Статические изображения — `NgOptimizedImage` с `ngSrc` и размерами; первый экран — `priority`.</item>
+      <item>Статические изображения — `NgOptimizedImage` с `ngSrc` и размерами (Angular) или `&lt;img&gt;` с `width`/`height` и `loading` (React); первый экран — `priority`/`fetchPriority="high"`.</item>
       <item>Ниже первого экрана — ленивая загрузка; размеры заданы, чтобы не было сдвига вёрстки.</item>
       <item>Вместо анимированного GIF — `&lt;video autoplay muted loop playsinline&gt;` со статичным fallback.</item>
     </area>
@@ -89,7 +89,7 @@
 
     <area id="HYDRATION" name="Гидрация и SSR">
       <item>Серверная и клиентская разметка совпадают; случайные значения и текущее время вычисляются после рендера.</item>
-      <item>Клиентский фрагмент помечается `ngSkipHydration` только там, где расхождение неизбежно.</item>
+      <item>Клиентский фрагмент помечается `ngSkipHydration` (Angular) или `suppressHydrationWarning` (React) только там, где расхождение неизбежно.</item>
       <item>Поле с начальным значением не теряет ввод при гидрации.</item>
     </area>
 

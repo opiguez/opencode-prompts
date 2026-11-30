@@ -45,6 +45,9 @@
       <skill id="angular_expert" path="skills/angular_expert.xml" activation="CONDITIONAL">
         Активировать при: любых изменениях Angular-кода — компоненты, директивы, сервисы, DI, шаблоны, формы, роутинг, изображения, доступность; а также при выборе версии API фреймворка.
       </skill>
+      <skill id="react_expert" path="skills/react_expert.xml" activation="CONDITIONAL">
+        Активировать при: любых изменениях React-кода — компоненты, хуки, состояние, эффекты, формы, данные, маршруты, SSR/RSC, Next.js, React Router; а также при выборе версии API и настройке React Compiler.
+      </skill>
     </available_skills>
 
     <selection_policy>
@@ -52,7 +55,8 @@
       2. Для любой задачи, затрагивающей структуру модулей или контракты, включай `solid_compliance.xml`.
       3. Для любой задачи с написанием или изменением логики включай `dry_kiss_clean.xml`.
       4. В Angular-проекте (`@angular/core` в `package.json`) добавляй `angular_expert.xml` к любой задаче, меняющей код приложения.
-      5. При сомнениях включай все скилы.
+      5. В React-проекте (`react` или `react-dom` в `package.json`) добавляй `react_expert.xml` к любой задаче, меняющей код приложения.
+      6. При сомнениях включай все скилы.
     </selection_policy>
   </skill_selector>
 
@@ -92,6 +96,7 @@
       - `[x] skills/context_hygiene.xml` — обязательная гигиена контекста и кода
       - `[x/ ] skills/solid_compliance.xml` — [кратко: какие принципы SOLID критичны в этой задаче]
       - `[x/ ] skills/dry_kiss_clean.xml` — [кратко: какие правила DRY/KISS применяем]
+      - `[x/ ] skills/angular_expert.xml` или `skills/react_expert.xml` — [кратко: какие правила фреймворка критичны: версия API, компилятор, состояние, данные]
 
       ## 3. Затронутые файлы и контракты
       - `path/to/file.ts` — [что именно меняется: сигнатуры, типы, функции]
